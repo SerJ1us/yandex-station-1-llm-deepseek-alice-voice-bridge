@@ -175,17 +175,35 @@ adb -s <IP>:5555 shell "su 0 /system/bin/busybox-smp tail -3 /data/freeze/freeze
 
 ---
 
+## Права и что мы намеренно не публикуем
+
+Подробный разбор — в [THIRD-PARTY.md](THIRD-PARTY.md). Коротко:
+
+- **llm-alice** (демон) — MIT, автор [lemeshovich](https://github.com/lemeshovich/jbl-link-portable-hackalice);
+  в архиве релиза рядом с бинарником лежит текст его лицензии, изменённое указано.
+- **Вики hackalice** (рецепт озвучки, заморозка) — CC BY 4.0, автор
+  [Марк Писаренко](https://github.com/Marker284/yandex-station-extended); атрибуция в
+  [THIRD-PARTY.md](THIRD-PARTY.md) и в шапке `files/frame.awk`.
+- **`.proto` из quasar-protos** — «All rights reserved» (Яндекс): файлы не публикуем, используем
+  только номера полей как факты.
+- **AliceBridge.apk** и **boot-root.img** — чужие/производные от прошивки: **не входят** ни в
+  репозиторий, ни в релизы, только ссылки в инструкции.
+- «Яндекс», «Алиса», «Станция» — товарные знаки Яндекса, использованы описательно.
+  Репозиторий с Яндексом не связан.
+
 ## Благодарности
 
 - **llm-alice** — [lemeshovich/jbl-link-portable-hackalice](https://github.com/lemeshovich/jbl-link-portable-hackalice)
-  (демон, который слушает Алису и спрашивает модель).
+  (демон, который слушает Алису и спрашивает модель), MIT.
 - **Вики hackalice.me** и [yandex-station-extended](https://github.com/Marker284/yandex-station-extended) —
-  рецепт озвучки через `AliceCapability` (`contrib/alice-say.py`), заморозка обновлений, root.
-- **AliceBridge** — приложение для получения root на Android-станциях.
+  рецепт озвучки через `AliceCapability` (`contrib/alice-say.py`), заморозка обновлений, root,
+  CC BY 4.0.
+- **AliceBridge** — приложение для получения root на Android-станциях,
+  <https://hackalice.me/start/root-android/>.
 - **quasar-protos** — [v3rt3p/quasar-protos](https://github.com/v3rt3p/quasar-protos) (схемы
-  сообщений, по ним сверялись кадры).
+  сообщений, по ним сверялись номера полей; файлы не распространяются).
 
-Подробности и лицензии — в [NOTICE.md](NOTICE.md).
+Подробности и лицензии — в [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## Лицензия
 

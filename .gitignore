@@ -1,0 +1,16 @@
+# Локальные сборки и всё, что не должно попадать в git
+dist/
+_private/
+*.zip
+*.log
+*.bin
+*.img
+*.apk
+!.gitkeep
+key
+*.pem
+!files/ca-bundle.pem
+__pycache__/
+*.pyc
+.vs/
+.idea/

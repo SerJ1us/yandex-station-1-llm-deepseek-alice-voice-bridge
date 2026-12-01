@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Force -Path $kit, (Join-Path $kit 'LICENSES') | Ou
 
 # 1. Docs and scripts — flat, as GUIDE.md expects
 $flat = @(
-    'GUIDE.md', 'ACCESS.md', 'README.md', 'NOTICE.md', 'THIRD-PARTY.md',
+    'GUIDE.md', 'ACCESS.md', 'GET-ROOT.md', 'README.md', 'NOTICE.md', 'THIRD-PARTY.md',
     'LICENSE', 'checksums.txt',
     (Join-Path 'files' 'llm-alice.json'),
     (Join-Path 'files' 'sayd.sh'),

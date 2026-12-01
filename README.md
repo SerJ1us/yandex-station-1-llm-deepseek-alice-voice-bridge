@@ -10,6 +10,7 @@
 > Подробная инструкция для новичка — [GUIDE.md](GUIDE.md) (15 частей, «нажми сюда,
 > вставь это, вот что должно появиться»).
 > Как вернуть доступ, если что-то отвалилось — [ACCESS.md](ACCESS.md).
+> Где взять файлы, которые мы не распространяем — [GET-ROOT.md](GET-ROOT.md).
 
 Ключевые слова: Яндекс Станция 1, YNDX-0001, yandexstation, tulip-d1, Android, root,
 adb, telnet, quasar, aliced, AliceCapability, START_VOCALIZE, LLM, DeepSeek, OpenAI API,
@@ -48,8 +49,8 @@ adb, telnet, quasar, aliced, AliceCapability, START_VOCALIZE, LLM, DeepSeek, Ope
    шага начинать именно вам.
 4. Дальше всё по шагам: части 8–15 (заморозка, установка, озвучка, настройка, проверка).
 
-Для колонки **с нуля** (без root) нужен ещё `boot-root.img` под вашу прошивку и приложение
-AliceBridge — как их получить, написано в `GUIDE.md`, части 1–7, и в [рецепте вики](https://hackalice.me/start/root-android/).
+Для колонки **с нуля** (без root) нужны ещё `boot-root.img` и AliceBridge — как их получить,
+написано в [GET-ROOT.md](GET-ROOT.md) (ссылки и контрольные суммы) и в частях 1–7 `GUIDE.md`.
 
 Проверить состояние в любой момент:
 
@@ -81,6 +82,7 @@ C:\Android\adb.exe -s 192.168.0.211:5555 shell "su 0 sh /data/local/tmp/check_st
 ```
 GUIDE.md                  пошаговая инструкция для новичка (главный документ)
 ACCESS.md                 как вернуть доступ: adb, root-телнет, поиск IP, восстановление root
+GET-ROOT.md               ссылки на то, что мы не распространяем: boot-образы, AliceBridge, adb
 README.md                 этот файл
 
 files/                    то, что кладётся на колонку
@@ -180,7 +182,8 @@ adb -s <IP>:5555 shell "su 0 /system/bin/busybox-smp tail -3 /data/freeze/freeze
 
 ## Права и что мы намеренно не публикуем
 
-Подробный разбор — в [THIRD-PARTY.md](THIRD-PARTY.md). Коротко:
+Подробный разбор — в [THIRD-PARTY.md](THIRD-PARTY.md), ссылки на всё неудаляемое — в
+[GET-ROOT.md](GET-ROOT.md). Коротко:
 
 - **llm-alice** (демон) — MIT, автор [lemeshovich](https://github.com/lemeshovich/jbl-link-portable-hackalice);
   в архиве релиза рядом с бинарником лежит текст его лицензии, изменённое указано.
@@ -190,7 +193,8 @@ adb -s <IP>:5555 shell "su 0 /system/bin/busybox-smp tail -3 /data/freeze/freeze
 - **`.proto` из quasar-protos** — «All rights reserved» (Яндекс): файлы не публикуем, используем
   только номера полей как факты.
 - **AliceBridge.apk** и **boot-root.img** — чужие/производные от прошивки: **не входят** ни в
-  репозиторий, ни в релизы, только ссылки в инструкции.
+  репозиторий, ни в релизы. Ссылки на них, инструкцию вики и контрольные суммы смотрите в
+  [GET-ROOT.md](GET-ROOT.md).
 - «Яндекс», «Алиса», «Станция» — товарные знаки Яндекса, использованы описательно.
   Репозиторий с Яндексом не связан.
 

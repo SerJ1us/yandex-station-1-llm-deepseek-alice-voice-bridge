@@ -1,5 +1,7 @@
 # Доступ к Станции 1: как вернуть и что делать
 
+> Подставьте свои значения: IP, MAC, пути и название папки здесь — от нашей колонки.
+
 ТЗ для себя. Написано 30.11.2026, после того как колонку привели в «нормальное» состояние:
 мост живёт в `/data`, DNS роутера возвращён на авто, доступ по сети открыт.
 
@@ -109,7 +111,7 @@ getprop net.dns1                        # должен быть адрес ро�
 **ПК, папка проекта:** `deploy_bridge.ps1` (восстановление моста), `telnet-run.ps1`,
 `llm-alice.patched2` (актуальный бинарник), `llm-alice.json`, `sayd.sh`, `frame.awk`,
 `start_llm.sh`, `freeze_updatesd.sh`, `install-recovery.sh` (копия хука), `README.md`,
-`boot-root.img` / `boot.img` / `AliceBridge-1.0.21.apk` / `patch_boot.py` (восстановление root).
+`boot-root.img` / `boot.img` / `AliceBridge.apk` / `patch_boot.py` — в набор не входят, ссылки: `GET-ROOT.md`.
 
 ---
 
@@ -121,7 +123,7 @@ getprop net.dns1                        # должен быть адрес ро�
 **Сценарий Б. Ни 2323, ни 5555.** Root потерян (обновление прошивки, сброс, затёртый `boot`).
 Восстановление по `README.md` в этой папке: AliceBridge + сервер `78.24.223.83` в DHCP роутера,
 заливка `boot-root.img`, затем DNS вернуть на авто. Все файлы (`boot-root.img`, `boot.img`,
-`AliceBridge-1.0.21.apk`, `patch_boot.py`) лежат в папке проекта.
+`AliceBridge.apk`, `patch_boot.py`) — не в наборе, ссылки: `GET-ROOT.md`.
 
 **Сценарий В. Сброс колонки.** Стирает `/data` (мост пропадёт), но `boot` остаётся пропатченным,
 поэтому root-телнет и ADB вернутся. Дальше — `deploy_bridge.ps1`, и мост снова на месте.

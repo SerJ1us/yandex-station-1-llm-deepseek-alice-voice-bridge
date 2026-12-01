@@ -1,4 +1,4 @@
-﻿# Локальные сборки и всё, что не должно попадать в git
+# Локальные сборки и всё, что не должно попадать в git
 dist/
 _private/
 *.zip
@@ -14,3 +14,5 @@ __pycache__/
 *.pyc
 .vs/
 .idea/
+# CA-бандл only in the release archive
+files/ca-bundle.pem

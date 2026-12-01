@@ -1,8 +1,8 @@
-﻿# deploy_bridge.ps1 — восстановить мост «Алиса -> DeepSeek» на Станции 1 из этой папки.
+﻿# deploy_bridge.ps1 - restore the "Alice -> DeepSeek" bridge on Yandex Station 1.
 # Usage: .\deploy_bridge.ps1 -Station 192.168.0.211
-# Кладёт в /data/llm бинарник, конфиг, sayd.sh, frame.awk, start_llm.sh и заморозку,
-# ставит права, проверяет хук автозапуска, запускает start_llm.sh (работающий демон не трогает)
-# и печатает состояние (check_state.sh).
+# Copies the daemon, config, sayd.sh, frame.awk, start_llm.sh and the OTA freeze guard into
+# /data, fixes permissions, checks the autostart hook, runs start_llm.sh (it does not restart a
+# running daemon) and prints the state via check_state.sh.
 
 param(
     [string]$Station = '192.168.0.211',
@@ -17,11 +17,11 @@ $BB = '/system/bin/busybox-smp'
 function Log([string]$m) { Write-Host "[deploy] $m" }
 function AdbSh([string]$cmd) { & $Adb -s $dev shell $cmd 2>&1 }
 
-Log "подключаюсь к $dev"
+Log "connecting to $dev"
 & $Adb connect $dev | Out-Null
 $list = (& $Adb devices 2>&1) -join "`n"
 if ($list -notmatch ([regex]::Escape($dev) + '\s+device')) {
-    throw "устройство $dev не найдено. Включи колонку, проверь Wi-Fi и порт 5555 (ACCESS.md, раздел 3)."
+    throw "device $dev not found. Power the station on, check Wi-Fi and port 5555 (see ACCESS.md, section 3)."
 }
 
 $files = @(
@@ -35,14 +35,14 @@ $files = @(
     @{ local = 'check_state.sh';     remote = '/data/local/tmp/check_state.sh';  mode = '755'; required = $false }
 )
 
-Log 'проверяю каталоги'
+Log 'creating directories'
 AdbSh "su 0 mkdir -p /data/llm /data/freeze" | Out-Null
 
 foreach ($f in $files) {
     $src = Join-Path $here $f.local
     if (-not (Test-Path -LiteralPath $src)) {
-        if ($f.required) { throw "нет файла $($f.local) в $here" }
-        Log "пропускаю $($f.local) (нет в папке)"
+        if ($f.required) { throw "missing $($f.local) in $here" }
+        Log "skip $($f.local) (not found)"
         continue
     }
     $localLen = (Get-Item -LiteralPath $src).Length
@@ -50,34 +50,34 @@ foreach ($f in $files) {
     $same = $remoteLen.Count -gt 0 -and $remoteLen[0] -match '^\d+$' -and [int64]$remoteLen[0] -eq $localLen
     if ($same) {
         AdbSh "su 0 chmod $($f.mode) $($f.remote)" | Out-Null
-        Log "уже на месте $($f.remote) ($localLen байт)"
+        Log "already in place: $($f.remote) ($localLen bytes)"
         continue
     }
     $tmp = '/data/local/tmp/' + $f.local
     & $Adb -s $dev push $src $tmp | Out-Null
     AdbSh "su 0 cp -f $tmp $($f.remote); su 0 chmod $($f.mode) $($f.remote)" | Out-Null
-    Log "залит $($f.remote) ($localLen байт)"
+    Log "uploaded $($f.remote) ($localLen bytes)"
 }
 
-Log 'проверяю секреты на колонке'
+Log 'checking secrets on the station'
 if ((AdbSh "su 0 $BB ls /data/llm/key") -join '' -notmatch 'key') {
-    Log 'ВНИМАНИЕ: нет /data/llm/key (ключ DeepSeek) — ответов не будет'
+    Log 'WARNING: /data/llm/key is missing (LLM API key) - there will be no answers'
 }
 if ((AdbSh "su 0 $BB ls /data/llm/ca.pem") -join '' -notmatch 'ca.pem') {
-    Log 'ВНИМАНИЕ: нет /data/llm/ca.pem (CA-бандл) — TLS к api.deepseek.com упадёт'
+    Log 'WARNING: /data/llm/ca.pem is missing (CA bundle) - TLS to the API will fail'
 }
 
-Log 'проверяю хук автозапуска в /system'
+Log 'checking the autostart hook in /system'
 $hook = (AdbSh "su 0 $BB grep -c freeze_updatesd /system/bin/install-recovery.sh") -join ''
 if ($hook -notmatch '[1-9]') {
-    Log 'ВНИМАНИЕ: в /system/bin/install-recovery.sh нет вызова freeze_updatesd/start_llm — автозапуска не будет'
+    Log 'WARNING: /system/bin/install-recovery.sh has no freeze_updatesd/start_llm call - nothing will start on boot'
 }
 
-Log 'запускаю start_llm.sh'
+Log 'running start_llm.sh'
 AdbSh 'su 0 sh /data/llm/start_llm.sh' | Out-Null
 Start-Sleep -Seconds 3
 
-Log 'состояние:'
+Log 'state:'
 AdbSh 'su 0 sh /data/local/tmp/check_state.sh' | ForEach-Object { "  $_" }
 
-Log 'готово. Проверка голосом: «Алиса, расскажи про квантовую механику».'
+Log 'done. Voice check: ask "Alice, tell me about quantum mechanics".'

@@ -78,7 +78,13 @@ if ($Binary) {
     Write-Host '[i] no -Binary given: building the kit without the daemon (user patches it himself)'
 }
 
-# 4. Version stamp + archive
+# 4. Control sums over the kit's own files (flat names, as in the guide)
+$kitFiles = Get-ChildItem $kit -File | Where-Object { $_.Name -ne 'checksums.txt' } | Sort-Object Name
+$sums = @('SHA-256 files of the station kit (flat paths)', '')
+foreach ($f in $kitFiles) { $sums += ("{0}  {1}" -f (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower(), $f.Name) }
+[IO.File]::WriteAllText((Join-Path $kit 'checksums.txt'), (($sums -join "`n") + "`n"), (New-Object Text.UTF8Encoding($false)))
+
+# 5. Version stamp + archive
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmm')
 Set-Content -Path (Join-Path $kit 'VERSION.txt') -Value "station1-llm-kit $stamp" -Encoding UTF8
 Remove-Item (Join-Path $dist 'station1-llm-kit.zip') -ErrorAction SilentlyContinue

@@ -82,7 +82,7 @@ SOFTWARE.
   - `tools/patch_llm_alice.py` — патч программы, а не прошивки;
   - `GUIDE.md`, часть 1.5 и часть 6 — как проверить версию и где брать образ;
   - `patch_boot.py` — официальный патчер для сборки своего образа из своей же прошивки
-    (в релиз не кладём, ссылка — в вики).
+    (в релиз не кладём; лежит в наборе `lite-kit` и упомянут на `hackalice.me/start/root-android/`).
 
 ## 6. Сертификаты (`ca-bundle.pem`)
 
@@ -105,7 +105,7 @@ SOFTWARE.
 ## 8. Наши файлы
 
 - Тексты и скрипты, написанные нами: MIT (см. `LICENSE`).
-- Это `GUIDE.md`, `ACCESS.md`, `README.md`, `NOTICE.md`, `THIRD-PARTY.md`,
+- Это `GUIDE.md`, `ACCESS.md`, `README.md`, `NOTICE.md`, `THIRD-PARTY.md`, `GET-ROOT.md`,
   `files/sayd.sh`, `files/frame.awk`, `files/start_llm.sh`, `files/restart_llm.sh`,
   `files/install-recovery.sh`, `tools/check_state.sh`, `tools/deploy_bridge.ps1`,
   `tools/telnet-run.ps1`, `tools/patch_llm_alice.py`, `tools/make-release.ps1`,

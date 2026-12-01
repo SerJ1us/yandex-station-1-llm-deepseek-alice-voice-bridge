@@ -1,5 +1,8 @@
 SHA-256 files of this repository (flat paths inside the station kit)
 
+# sayd.sh: в приложении 5 GUIDE.md указан прежний префикс (34a2cc…) — актуальный хеш ниже (396b1c…).
+# ca-bundle.pem в git не хранится: он есть в архиве релиза.
+
 b90b5b0ed5beda8e1a9589d8e3d0053a278e8833a0a9b649494f60698a710cf7  .gitattributes
 637f82ff9d7f3aa5777d95bb9e6a0d59be06584430950697430016a27f34bcd3  .gitignore
 47a2cfe3108798d8d66868b787d7e5132c53a360aab075ecfbaa5527008c9e5e  ACCESS.md

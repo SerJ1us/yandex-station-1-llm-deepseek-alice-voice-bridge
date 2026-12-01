@@ -1,4 +1,4 @@
-# deploy_bridge.ps1 — restore the "Alice -> DeepSeek" bridge on Yandex Station 1.
+# deploy_bridge.ps1 - restore the "Alice -> DeepSeek" bridge on Yandex Station 1.
 # Usage: .\deploy_bridge.ps1 -Station 192.168.0.211
 # Copies the daemon, config, sayd.sh, frame.awk, start_llm.sh and the OTA freeze guard into
 # /data, fixes permissions, checks the autostart hook, runs start_llm.sh (it does not restart a

@@ -1,10 +1,10 @@
-# make-release.ps1 — build the archive for GitHub Releases.
+# make-release.ps1 - build the archive for GitHub Releases.
 #
 #   .\tools\make-release.ps1 -Binary C:\path\llm-alice.patched2
 #
 # Included: docs, config, scripts, CA bundle, the daemon binary (MIT, with the author's license
 # text) and LICENSES\. Deliberately NOT included for legal reasons: AliceBridge.apk and boot
-# images (third-party / derived from Yandex firmware) — see THIRD-PARTY.md.
+# images (third-party / derived from Yandex firmware) - see THIRD-PARTY.md.
 #
 # Output: dist\station1-llm-kit.zip
 
@@ -21,7 +21,7 @@ $kit = Join-Path $dist 'station1-llm-kit'
 Remove-Item $kit -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $kit, (Join-Path $kit 'LICENSES') | Out-Null
 
-# 1. Docs and scripts — flat, as GUIDE.md expects
+# 1. Docs and scripts - flat, as GUIDE.md expects
 $flat = @(
     'GUIDE.md', 'ACCESS.md', 'GET-ROOT.md', 'README.md', 'NOTICE.md', 'THIRD-PARTY.md',
     'LICENSE', 'checksums.txt',

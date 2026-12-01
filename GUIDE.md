@@ -70,10 +70,13 @@ C:\Android\adb.exe -s 192.168.0.211:5555 shell "su 0 id"
 D:\DeepSeek Harness Data\Projects\station1-root
 ```
 
-✅ Вы должны увидеть файлы: `GUIDE.md`, `ACCESS.md`, `deploy_bridge.ps1`, `check_state.sh`,
-`telnet-run.ps1`, `llm-alice.patched2`, `llm-alice.json`, `sayd.sh`, `frame.awk`,
-`start_llm.sh`, `freeze_updatesd.sh`, `install-recovery.sh`, `ca-bundle.pem`, `boot-root.img`,
-`boot.img`, `AliceBridge-1.0.21.apk`.
+✅ Вы должны увидеть файлы: `GUIDE.md`, `ACCESS.md`, `GET-ROOT.md`, `deploy_bridge.ps1`,
+`check_state.sh`, `telnet-run.ps1`, `llm-alice.patched2`, `llm-alice.json`, `sayd.sh`,
+`frame.awk`, `start_llm.sh`, `freeze_updatesd.sh`, `install-recovery.sh`, `ca-bundle.pem`.
+
+❗ Файлов `boot-root.img`, `boot.img` и `AliceBridge.apk` в наборе нет: это чужие файлы и
+производные от прошивки, их нельзя перепубликовывать. Скачайте по ссылкам из `GET-ROOT.md`
+(там же контрольные суммы) — они нужны только если root на колонке ещё нет.
 
 ❗ Если папки нет — дальше идти нельзя: без этих файлов нечего ставить на колонку.
 
@@ -167,9 +170,9 @@ curl.exe -sk --max-time 15 "https://78.24.223.83/get_sync_info?device_id=0000000
    администратора. Стенд поднимет DNS и HTTPS на портах 53/80/443 и сам напишет свой адрес в
    локальной сети. В роутере в поле DNS впишите **этот адрес** (например `192.168.0.100`).
    Компьютер должен быть включён всё время настройки колонки. Остановить — `stop.ps1`.
-2. **AliceBridge на телефоне с root** (`AliceBridge-1.0.21.apk` в полном наборе). Приложение
-   поднимает свою точку доступа и свой маленький сервер — внешний DNS не нужен вообще.
-   Инструкция: `hackalice.me/start/root-android/`.
+2. **AliceBridge на телефоне с root** — приложение поднимает свою точку доступа и свой
+   маленький сервер, внешний DNS не нужен вообще. Скачать и инструкция — `GET-ROOT.md`
+   и `hackalice.me/start/root-android/`.
 3. **Спросить актуальный адрес** в вики и в чате сообщества: `hackalice.me/start/root-android/`,
    `hackalice.me/devices/station-gen1/`, чат `@hackalice` в Telegram. Адрес сервера иногда меняют.
 
@@ -276,6 +279,12 @@ $A='C:\Android\adb.exe'; $D='192.168.0.211:5555'
 ```
 
 ⌨️ Скопировать в колонку наш файл (перейдите в папку проекта, как в части 1):
+
+> ❗ Нет `boot-root.img`? В набор он не входит (производный от прошивки). Скачайте:
+> `http://78.24.223.83/station1/boot-root.img` — подробности и все ссылки в `GET-ROOT.md`.
+> После скачивания сверьте хеш: `Get-FileHash .\boot-root.img -Algorithm SHA256` должен дать
+> `5bb6c43f37ae6581…`.
+
 ```powershell
 cd 'D:\DeepSeek Harness Data\Projects\station1-root'
 & $A -s $D push .\boot-root.img /data/local/tmp/bk/boot-root.img
@@ -649,9 +658,10 @@ cd 'D:\DeepSeek Harness Data\Projects\station1-root'
 | `alog.log`, `sayd.log`, `serve.log` | журналы |
 
 **На компьютере (папка проекта)** — все эти же файлы плюс `GUIDE.md` (эта инструкция),
-`ACCESS.md` (как вернуть доступ), `deploy_bridge.ps1` (восстановить одной командой),
-`check_state.sh` (проверка), `telnet-run.ps1` (root-консоль), `boot-root.img` / `boot.img`
-(загрузка с root и заводская), `AliceBridge-1.0.21.apk` (на случай полного восстановления).
+`ACCESS.md` (как вернуть доступ), `GET-ROOT.md` (ссылки на то, что мы не распространяем),
+`deploy_bridge.ps1` (восстановить одной командой), `check_state.sh` (проверка),
+`telnet-run.ps1` (root-консоль). `boot-root.img` / `boot.img` (загрузка с root и заводская)
+и `AliceBridge.apk` в набор не входят — ссылки и хеши в `GET-ROOT.md`.
 
 ## Приложение 3. Три команды на каждый день
 
@@ -702,7 +712,7 @@ C:\Android\adb.exe connect 192.168.0.211:5555
 | `llm-alice.json` | `b5c3b6e06c38a143…` |
 | `ca-bundle.pem` | `ba800f6c7b61c903…` |
 | `frame.awk` | `6b83d7308c1c0709…` |
-| `sayd.sh` | `34a2cc42173fb208…` |
+| `sayd.sh` | `396b1c1da3a3550b…` |
 | `start_llm.sh` | `f4519d0904b4d62b…` |
 | `check_state.sh` | `46f763e2e38e1635…` |
 | `install-recovery.sh` | `a14b743199eb693e…` |

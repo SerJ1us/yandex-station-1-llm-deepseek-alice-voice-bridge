@@ -1,4 +1,4 @@
-# Requires: PowerShell. Simple telnet client for the station's root telnetd (port 2323).
+﻿# Requires: PowerShell. Simple telnet client for the station's root telnetd (port 2323).
 # Usage: .\telnet-run.ps1 -Commands @('id','ls')  (or -File <local text file with one command per line>)
 
 param(

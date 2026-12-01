@@ -1,4 +1,4 @@
-# make-release.ps1 — собирает архивы для GitHub Releases.
+﻿# make-release.ps1 — собирает архивы для GitHub Releases.
 #
 #   .\tools\make-release.ps1                       # только набор без бинарников (~50 КБ)
 #   .\tools\make-release.ps1 -Binary C:\path\llm-alice.patched2

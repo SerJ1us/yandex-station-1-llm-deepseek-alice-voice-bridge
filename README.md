@@ -91,7 +91,9 @@ files/                    то, что кладётся на колонку
   restart_llm.sh          ручной перезапуск демона
   freeze_updatesd.sh      сторож, который держит обновления замороженными
   install-recovery.sh     хук автозапуска для /system/bin
-  ca-bundle.pem           CA-бандл (в Android 6 нет Amazon Root CA 1)
+
+ca-bundle.pem             CA-бандл (в Android 6 нет Amazon Root CA 1) — лежит в архиве релиза,
+                          в git не хранится, чтобы не тащить 268 КБ сертификатов в историю
 
 tools/                    инструменты для ПК
   deploy_bridge.ps1       восстановить всё одной командой

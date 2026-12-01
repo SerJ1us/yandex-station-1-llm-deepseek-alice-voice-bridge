@@ -14,3 +14,5 @@ __pycache__/
 *.pyc
 .vs/
 .idea/
+# CA-бандл only in the release archive
+files/ca-bundle.pem

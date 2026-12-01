@@ -1,0 +1,56 @@
+# Сторонние компоненты и лицензии
+
+Этот репозиторий содержит наши тексты и скрипты (MIT, см. LICENSE) и опирается на
+чужие открытые проекты. Ниже — кто авторы и на каких условиях распространяются их части.
+
+## llm-alice (демон)
+
+- Автор: **lemeshovich**, проект
+  [jbl-link-portable-hackalice](https://github.com/lemeshovich/jbl-link-portable-hackalice),
+  файл `llm-alice/`, документация `docs/ru/14-llm-alice.md`.
+- Назначение: читает события `aliced`, отменяет ответ Алисы, спрашивает LLM по
+  OpenAI-совместимому API.
+- В репозиторий **не входит**. `tools/patch_llm_alice.py` делает из авторского бинарника
+  версию для Станции 1 (путь журнала + ветка сценария). Готовый бинарник — в Releases.
+- Лицензия: уточняйте в исходном репозитории; права принадлежат автору. Если автор
+  против перепубликации патченной сборки — она будет убрана по первому требованию.
+
+## Рецепт озвучки (AliceCapability) и заморозка обновлений
+
+- **Вики hackalice.me**, разделы [«Свои звуки»](https://hackalice.me/recipes/sounds/) и
+  [«Отключение обновлений (Станция 1)»](https://hackalice.me/recipes/station1-disable-updates/).
+- Репозиторий вики: [Marker284/yandex-station-extended](https://github.com/Marker284/yandex-station-extended),
+  файл `contrib/alice-say.py` — по нему сверены кадры `START_VOCALIZE` (наш `frame.awk`
+  побайтово совпадает с эталоном).
+- Лицензия вики: см. репозиторий вики.
+
+## AliceBridge (получение root)
+
+- Приложение сообщества hackalice для root на Android-станциях.
+- Инструкция: <https://hackalice.me/start/root-android/>.
+- В репозиторий не входит; ссылка — в GUIDE.md. Права принадлежат авторам приложения.
+
+## quasar-protos
+
+- [v3rt3p/quasar-protos](https://github.com/v3rt3p/quasar-protos) — открытые схемы `.proto`
+  для протоколов квазара. По ним сверялись номера полей.
+- Лицензия: см. репозиторий.
+
+## Android, quasar, Алиса
+
+- Android — Google, Android Open Source Project.
+- Прошивка квазара, приложение «Алиса», голосовой синтез — ООО «Яндекс».
+- Этот репозиторий не связан с Яндексом, не содержит их кода и не призывает нарушать
+  условия использования. Всё делается на своём оборудовании.
+
+## Что принадлежит нам
+
+`GUIDE.md`, `ACCESS.md`, `README.md`, `NOTICE.md`, `LICENSE`,
+`files/sayd.sh`, `files/frame.awk`, `files/start_llm.sh`, `files/restart_llm.sh`,
+`files/install-recovery.sh`, `tools/check_state.sh`, `tools/deploy_bridge.ps1`,
+`tools/telnet-run.ps1`, `tools/patch_llm_alice.py`, `tools/make-release.ps1` — MIT.
+
+`files/llm-alice.json` — наш конфиг (промпт, правила), MIT. Сам формат конфига — из llm-alice.
+
+`files/ca-bundle.pem` — набор публичных корневых сертификатов (системные Android + Amazon
+Root CA 1/S24 + Starfield G2), собранный скриптом; сами сертификаты — публичные.

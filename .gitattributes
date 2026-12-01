@@ -1,0 +1,17 @@
+# Скрипты для колонки обязаны быть с LF: CRLF ломает /system/bin/sh.
+* text=auto
+
+*.sh    text eol=lf
+*.awk   text eol=lf
+*.json  text eol=lf
+*.py    text eol=lf
+*.md    text=auto
+*.txt   text=auto
+
+# PowerShell-скрипты на Windows удобнее с CRLF.
+*.ps1   text eol=crlf
+
+# Бинарники (если когда-нибудь появятся в дереве)
+*.pem   binary
+*.img   binary
+*.apk   binary
